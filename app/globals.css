@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* La web solo tiene modo claro: evita que el modo oscuro del sistema altere los botones. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-crema: var(--crema);
+  --color-cacao: var(--cacao);
+  --color-rosa: var(--rosa);
+  --color-rosa-claro: var(--rosa-claro);
+  --color-salvia: var(--salvia);
+  --color-salvia-claro: var(--salvia-claro);
+  --color-kraft: var(--kraft);
+
+  --font-sans: var(--fuente-texto);
+  --font-heading: var(--fuente-titulos);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  /* Paleta de la marca, tomada de los hilos */
+  --crema: #fbf5ec; /* hilo crudo */
+  --cacao: #4a3530; /* texto */
+  --rosa: #a94b60; /* rosa antiguo */
+  --rosa-claro: #f5dfdb; /* palo rosa */
+  --salvia: #5f7d52; /* hojas */
+  --salvia-claro: #e6eddf;
+  --kraft: #e7c49d; /* papel de envolver */
+
+  --background: var(--crema);
+  --foreground: var(--cacao);
+  --card: #fffdf9;
+  --card-foreground: var(--cacao);
+  --popover: #fffdf9;
+  --popover-foreground: var(--cacao);
+  --primary: var(--rosa);
+  --primary-foreground: #ffffff;
+  --secondary: var(--salvia-claro);
+  --secondary-foreground: var(--cacao);
+  --muted: #f3e9dc;
+  --muted-foreground: #75605a;
+  --accent: var(--rosa-claro);
+  --accent-foreground: var(--cacao);
+  --destructive: #b3261e;
+  --border: #ead9c7;
+  --input: #d6bfaa;
+  --ring: var(--rosa);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth font-sans;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading text-balance;
+    font-variation-settings: "SOFT" 100;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Borde de puntadas, como el de una prenda tejida. */
+@utility puntadas {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--kraft) 0 10px,
+    transparent 10px 16px
+  );
+  background-size: 100% 3px;
+  background-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
