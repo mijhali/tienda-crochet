@@ -36,7 +36,7 @@ export function PanelCarrito() {
           <SheetDescription>
             {unidades
               ? `${unidades} ${unidades === 1 ? "producto" : "productos"}`
-              : "Todavía no agregas flores."}
+              : "Todavía no agregas productos."}
           </SheetDescription>
         </SheetHeader>
 
@@ -47,7 +47,7 @@ export function PanelCarrito() {
               aria-hidden="true"
             />
             <p className="text-muted-foreground">
-              Elige tus flores y aparecerán aquí.
+              Elige tus tejidos y aparecerán aquí.
             </p>
             <Button asChild onClick={cerrar}>
               <Link href="/catalogo">Ver el catálogo</Link>

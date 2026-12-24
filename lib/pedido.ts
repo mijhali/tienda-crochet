@@ -26,7 +26,7 @@ export type FormaEntrega = "delivery" | "recojo" | "provincia";
 
 export const formasEntrega: Record<FormaEntrega, string> = {
   delivery: "Delivery en Lima",
-  recojo: "Recojo en Surquillo",
+  recojo: "Recojo",
   provincia: "Envío a provincia",
 };
 
@@ -58,7 +58,7 @@ export function totales(lineas: LineaCarrito[]) {
 
 /**
  * Días hábiles para tejer todo el pedido: el producto que más tarda, más un
- * día por cada 5 unidades adicionales, porque se teje una flor a la vez.
+ * día por cada 5 unidades adicionales, porque se teje una pieza a la vez.
  */
 export function diasDeTejido(lineas: LineaCarrito[]): number {
   if (lineas.length === 0) return 0;

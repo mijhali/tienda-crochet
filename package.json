@@ -2,7 +2,7 @@
   "name": "flores-crochet",
   "version": "0.1.0",
   "private": true,
-  "description": "Tienda de flores tejidas a crochet con pedidos por WhatsApp",
+  "description": "Tienda de tejidos a crochet con pedidos por WhatsApp",
   "engines": {
     "node": ">=22.18"
   },

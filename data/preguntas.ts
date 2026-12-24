@@ -12,7 +12,7 @@ export const gruposPreguntas: {
       {
         pregunta: "¿Cuánto demora mi pedido?",
         respuesta:
-          "Cada flor se teje cuando haces el pedido. Una flor suelta toma de 1 a 2 días hábiles; un ramo, de 5 a 10. En cada producto verás cuántos días toma, y en el carrito, el plazo de todo tu pedido.",
+          "Cada pieza se teje cuando haces el pedido. Una flor suelta toma de 1 a 2 días hábiles; un ramo, de 5 a 10. En cada producto verás cuántos días toma, y en el carrito, el plazo de todo tu pedido.",
       },
       {
         pregunta: "Lo necesito para una fecha. ¿Llegan?",
@@ -20,9 +20,9 @@ export const gruposPreguntas: {
           "Escribe la fecha en el carrito antes de enviar el pedido. Si no llegamos a tejerlo a tiempo, te lo decimos por WhatsApp antes de que pagues.",
       },
       {
-        pregunta: "¿Tienen flores listas para entrega inmediata?",
+        pregunta: "¿Tienen productos listos para entrega inmediata?",
         respuesta:
-          "A veces hay flores sueltas ya tejidas. Pregunta por WhatsApp: si hay en tu color, sale el mismo día.",
+          "A veces hay piezas ya tejidas, sobre todo flores sueltas. Pregunta por WhatsApp: si hay en tu color, sale el mismo día.",
       },
     ],
   },
@@ -32,17 +32,12 @@ export const gruposPreguntas: {
       {
         pregunta: "¿Hacen delivery?",
         respuesta:
-          "Sí, a todo Lima Metropolitana con motorizado. El costo va de S/ 10 a S/ 25 según el distrito y se confirma por WhatsApp.",
+          "Sí, a todo Lima Metropolitana con motorizado. El costo depende del distrito y te lo confirmamos por WhatsApp antes de que pagues.",
       },
       {
         pregunta: "¿Envían a provincias?",
         respuesta:
-          "Sí, por agencia (Shalom u Olva). El envío lo pagas al recoger en la agencia de tu ciudad. El ramo va en una caja para que no se aplaste.",
-      },
-      {
-        pregunta: "¿Puedo recogerlo?",
-        respuesta:
-          "Sí, sin costo, en un punto de Surquillo que coordinamos por WhatsApp.",
+          "Por ahora solo hacemos delivery dentro de Lima. Si estás en provincia, escríbenos y vemos si se puede coordinar.",
       },
     ],
   },
@@ -57,12 +52,12 @@ export const gruposPreguntas: {
       {
         pregunta: "¿Incluye tarjeta?",
         respuesta:
-          "Los ramos, arreglos y cajitas pueden llevar una tarjeta escrita a mano sin costo. Escribe el mensaje en la ficha del producto.",
+          "Los ramos, arreglos y regalos pueden llevar una tarjeta escrita a mano sin costo. Escribe el mensaje en la ficha del producto.",
       },
       {
-        pregunta: "¿Hacen pedidos especiales o por mayor?",
+        pregunta: "¿Tejen cosas que no están en el catálogo?",
         respuesta:
-          "Sí: recuerdos para eventos, ramos de novia o centros de mesa. Escríbenos por WhatsApp con la cantidad y la fecha.",
+          "Sí: amigurumis, accesorios, recuerdos para eventos o ramos de novia. Escríbenos por WhatsApp con tu idea, la cantidad y la fecha.",
       },
     ],
   },
@@ -75,9 +70,9 @@ export const gruposPreguntas: {
           "Por Yape, Plin o transferencia. Para empezar a tejer pedimos la mitad como adelanto y el resto antes de la entrega.",
       },
       {
-        pregunta: "¿Cómo cuido mis flores tejidas?",
+        pregunta: "¿Cómo cuido mis tejidos?",
         respuesta:
-          "No necesitan agua ni sol. Para quitarles el polvo, sacúdelas suavemente o usa una secadora en aire frío. Si se manchan, límpialas con un paño húmedo, sin sumergirlas.",
+          "Las flores no necesitan agua ni sol: para quitarles el polvo, sacúdelas o usa una secadora en aire frío. Si algo se mancha, límpialo con un paño húmedo. En cada producto verás sus cuidados.",
       },
     ],
   },

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ENLACES } from "@/components/cabecera";
 import { Marca } from "@/components/marca";
 import { negocio } from "@/data/negocio";
-import { categorias } from "@/data/productos";
+import { categoriasActivas } from "@/data/productos";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
 
 export function Pie() {
@@ -17,7 +17,7 @@ export function Pie() {
         </div>
         <nav aria-label="Catálogo" className="flex flex-col gap-1">
           <h2 className="mb-1 text-lg">Catálogo</h2>
-          {categorias.map(({ id, nombre }) => (
+          {categoriasActivas.map(({ id, nombre }) => (
             <Link
               key={id}
               href={`/catalogo?categoria=${id}`}
@@ -72,7 +72,7 @@ export function Pie() {
             TikTok
           </a>
           <p className="pt-2 text-sm text-crema/70">
-            Envíos a todo {negocio.ciudad} y a provincias.
+            Delivery a todo {negocio.ciudad}.
           </p>
         </div>
       </div>

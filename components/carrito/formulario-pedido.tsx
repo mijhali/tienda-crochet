@@ -57,7 +57,7 @@ export function FormularioPedido() {
           className="size-12 text-muted-foreground"
           aria-hidden="true"
         />
-        <p className="text-lg">Todavía no agregas flores a tu pedido.</p>
+        <p className="text-lg">Todavía no agregas productos a tu pedido.</p>
         <Button asChild size="lg">
           <Link href="/catalogo">Ver el catálogo</Link>
         </Button>
@@ -70,7 +70,11 @@ export function FormularioPedido() {
   // Un día más para coordinar el adelanto y el envío.
   const lista = sumarDiasHabiles(hoyEnLima(), dias + 1);
   const apurado = Boolean(datos.fecha) && datos.fecha < lista;
-  const lugar = LUGAR[datos.entrega];
+  // Si cambió lo que se ofrece, una elección guardada antes ya no vale.
+  const entrega = negocio.entregas.includes(datos.entrega)
+    ? datos.entrega
+    : negocio.entregas[0];
+  const lugar = LUGAR[entrega];
 
   function alEnviar(evento: React.FormEvent) {
     evento.preventDefault();
@@ -79,7 +83,10 @@ export function FormularioPedido() {
       document.getElementById(`${id}-nombre`)?.focus();
       return;
     }
-    const mensaje = mensajePedido(negocio.nombre, lineas, datos);
+    const mensaje = mensajePedido(negocio.nombre, lineas, {
+      ...datos,
+      entrega,
+    });
     window.open(enlaceWhatsApp(mensaje), "_blank", "noopener,noreferrer");
   }
 
@@ -90,7 +97,7 @@ export function FormularioPedido() {
         className="rounded-3xl bg-card p-4 shadow-xs sm:p-6"
       >
         <h2 id="productos" className="text-2xl">
-          Tus flores
+          Tu pedido
         </h2>
         <ul className="divide-y">
           {lineas.map((linea) => (
@@ -104,10 +111,15 @@ export function FormularioPedido() {
           </span>
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
-          {datos.entrega === "recojo"
+          {entrega === "recojo"
             ? "El recojo no tiene costo."
             : "El envío se suma aparte: te lo confirmamos por WhatsApp según el lugar."}
         </p>
+        {negocio.avisoPrecios && (
+          <p className="mt-1 text-sm text-muted-foreground italic">
+            {negocio.avisoPrecios}
+          </p>
+        )}
       </section>
 
       <form
@@ -148,25 +160,32 @@ export function FormularioPedido() {
           )}
         </div>
 
-        <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 font-bold">Entrega</legend>
-          {(Object.keys(formasEntrega) as FormaEntrega[]).map((forma) => (
-            <label
-              key={forma}
-              className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border px-3 has-checked:border-primary has-checked:bg-rosa-claro/50"
-            >
-              <input
-                type="radio"
-                name={`${id}-entrega`}
-                value={forma}
-                checked={datos.entrega === forma}
-                onChange={() => cambiarDatos({ entrega: forma })}
-                className="size-4 accent-primary"
-              />
-              {formasEntrega[forma]}
-            </label>
-          ))}
-        </fieldset>
+        {negocio.entregas.length > 1 ? (
+          <fieldset className="flex flex-col gap-2">
+            <legend className="mb-2 font-bold">Entrega</legend>
+            {negocio.entregas.map((forma) => (
+              <label
+                key={forma}
+                className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border px-3 has-checked:border-primary has-checked:bg-rosa-claro/50"
+              >
+                <input
+                  type="radio"
+                  name={`${id}-entrega`}
+                  value={forma}
+                  checked={entrega === forma}
+                  onChange={() => cambiarDatos({ entrega: forma })}
+                  className="size-4 accent-primary"
+                />
+                {formasEntrega[forma]}
+              </label>
+            ))}
+          </fieldset>
+        ) : (
+          <p className="flex flex-col gap-1">
+            <span className="font-bold">Entrega</span>
+            {formasEntrega[entrega]}
+          </p>
+        )}
 
         {lugar.etiqueta && (
           <div className="flex flex-col gap-2">

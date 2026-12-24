@@ -1,6 +1,11 @@
 import { negocio } from "@/data/negocio";
 import { gruposPreguntas } from "@/data/preguntas";
-import { colores, productos, type Producto } from "@/data/productos";
+import {
+  colores,
+  nombreCategoria,
+  productos,
+  type Producto,
+} from "@/data/productos";
 import { URL_SITIO } from "@/lib/sitio";
 
 const absoluta = (ruta: string) => new URL(ruta, URL_SITIO).href;
@@ -22,8 +27,7 @@ export const tienda = {
   areaServed: { "@type": "City", name: negocio.ciudad },
   address: {
     "@type": "PostalAddress",
-    addressLocality: negocio.distrito,
-    addressRegion: negocio.ciudad,
+    addressLocality: negocio.ciudad,
     addressCountry: "PE",
   },
 };
@@ -40,6 +44,7 @@ export function datosProducto(producto: Producto) {
     image: producto.fotos?.length
       ? producto.fotos.map(absoluta)
       : absoluta(`/producto/${producto.slug}/opengraph-image`),
+    category: nombreCategoria(producto.categoria),
     material: "Hilo de algodón",
     color: producto.colores.map((color) => colores[color].nombre).join(", "),
     brand: { "@type": "Brand", name: negocio.nombre },

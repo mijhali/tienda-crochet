@@ -37,7 +37,7 @@ function aplanar(nodo: ReactNode): ReactNode[] {
   ];
 }
 
-/** Imagen para compartir en WhatsApp y redes: texto a la izquierda, flor a la derecha. */
+/** Imagen para compartir en WhatsApp y redes: texto a la izquierda, producto a la derecha. */
 export function imagenOg({
   titulo,
   detalle,
@@ -75,7 +75,7 @@ export function imagenOg({
             fontWeight: 700,
           }}
         >
-          {negocio.nombre} · flores tejidas
+          {negocio.nombre} · tejidos a crochet
         </div>
         <div
           style={{

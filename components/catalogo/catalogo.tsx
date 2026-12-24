@@ -5,7 +5,15 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
 import { GrillaProductos } from "@/components/producto/tarjeta-producto";
-import { categorias, colores, productos, type ColorId } from "@/data/productos";
+import {
+  categoriaPorId,
+  categoriasActivas,
+  categoriasProximas,
+  colores,
+  productos,
+  tiposConProductos,
+  type ColorId,
+} from "@/data/productos";
 import {
   filtrar,
   leerFiltros,
@@ -30,6 +38,13 @@ export function Catalogo({
 }) {
   const lista = filtrar(productos, filtros);
   const extras = [filtros.color, filtros.precio].filter(Boolean).length;
+  // Con una sola categoría, sus tipos se muestran desde el inicio.
+  const categoria = filtros.categoria
+    ? categoriaPorId(filtros.categoria)
+    : categoriasActivas.length === 1
+      ? categoriasActivas[0]
+      : undefined;
+  const tipos = categoria ? tiposConProductos(categoria) : [];
 
   return (
     <div className="flex flex-col gap-5">
@@ -38,7 +53,7 @@ export function Catalogo({
         className="-mx-4 [scrollbar-width:none] overflow-x-auto px-4 sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
       >
         <ul className="flex w-max gap-2">
-          {[{ id: undefined, nombre: "Todo" }, ...categorias].map(
+          {[{ id: undefined, nombre: "Todo" }, ...categoriasActivas].map(
             ({ id, nombre }) => (
               <li key={nombre}>
                 <Chip
@@ -52,6 +67,43 @@ export function Catalogo({
           )}
         </ul>
       </nav>
+
+      {categoria && tipos.length > 0 && (
+        <nav
+          aria-label={`Tipos de ${categoria.nombre.toLowerCase()}`}
+          className="-mx-4 -mt-2 [scrollbar-width:none] overflow-x-auto px-4 sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
+        >
+          <ul className="flex w-max gap-2">
+            {tipos.map((tipo) => {
+              const activo = filtros.tipo === tipo.id;
+              return (
+                <li key={tipo.id}>
+                  <Chip
+                    href={urlCatalogo(filtros, {
+                      categoria: categoria.id,
+                      tipo: activo ? undefined : tipo.id,
+                    })}
+                    activo={activo}
+                    pequeno
+                  >
+                    {tipo.nombre}
+                  </Chip>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
+
+      {categoriasProximas.length > 0 && (
+        <p className="text-sm text-muted-foreground">
+          <strong className="text-foreground">Muy pronto:</strong>{" "}
+          {new Intl.ListFormat("es", { type: "conjunction" }).format(
+            categoriasProximas.map((c) => c.nombre.toLowerCase()),
+          )}
+          .
+        </p>
+      )}
 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <details

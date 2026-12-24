@@ -4,7 +4,7 @@ import { FormularioPedido } from "@/components/carrito/formulario-pedido";
 
 export const metadata: Metadata = {
   title: "Mi pedido",
-  description: "Revisa tus flores y envía el pedido por WhatsApp.",
+  description: "Revisa tus tejidos y envía el pedido por WhatsApp.",
   alternates: { canonical: "/carrito" },
   robots: { index: false },
 };

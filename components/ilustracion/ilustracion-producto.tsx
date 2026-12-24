@@ -81,6 +81,12 @@ function componer(
   color: ColorId,
   patron: string,
 ): Composicion {
+  if (!producto.ilustracion) {
+    return {
+      foco: [200, 210],
+      dibujo: <Ovillo tono={colores[color]} patron={patron} />,
+    };
+  }
   const { presentacion, flores } = producto.ilustracion;
   // Las flores del mismo tipo que la primera llevan el color elegido.
   const tonoDe = (tipo: TipoFlor) =>
@@ -208,7 +214,7 @@ function componer(
           opacity="0.5"
         />
         <rect x="124" y="270" width="152" height="26" rx="6" fill="#d6835b" />
-        {producto.ilustracion.flores.length > 1 &&
+        {flores.length > 1 &&
           [168, 200, 232].map((x) => (
             <circle
               key={x}
@@ -368,6 +374,64 @@ function componer(
       </>
     ),
   };
+}
+
+/**
+ * Ovillo con su aguja: se muestra para productos que no son flores
+ * mientras no tengan fotos.
+ */
+function Ovillo({ tono, patron }: { tono: Tono; patron: string }) {
+  const vueltas = [-50, -25, 0, 25, 50, 75];
+  return (
+    <>
+      <circle
+        cx="200"
+        cy="215"
+        r="118"
+        fill={tono.hilo}
+        stroke={tono.sombra}
+        strokeWidth="3"
+      />
+      <circle cx="200" cy="215" r="118" fill={`url(#${patron})`} />
+      {vueltas.map((desplazamiento) => (
+        <ellipse
+          key={desplazamiento}
+          cx={200 + desplazamiento * 0.35}
+          cy="215"
+          rx={Math.round(Math.sqrt(118 ** 2 - desplazamiento ** 2) * 0.42)}
+          ry={Math.round(Math.sqrt(118 ** 2 - desplazamiento ** 2))}
+          fill="none"
+          stroke={tono.sombra}
+          strokeWidth="3"
+          opacity="0.55"
+          transform={`rotate(-28 200 215)`}
+        />
+      ))}
+      <path
+        d="M300 270 C340 300 330 350 280 360 C240 368 230 390 250 396"
+        fill="none"
+        stroke={tono.sombra}
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      <line
+        x1="110"
+        y1="88"
+        x2="300"
+        y2="310"
+        stroke="#b9875a"
+        strokeWidth="9"
+        strokeLinecap="round"
+      />
+      <path
+        d="M104 80 q-6 -8 2 -14 q8 -2 10 6"
+        fill="none"
+        stroke="#b9875a"
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+    </>
+  );
 }
 
 /** Las tres «fotos» de cada producto: completa, de cerca y en otro fondo. */

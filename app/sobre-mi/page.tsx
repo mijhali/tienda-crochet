@@ -14,7 +14,7 @@ import { productoPorSlug, type ColorId } from "@/data/productos";
 
 export const metadata: Metadata = {
   title: "Sobre mí y cómo se tejen",
-  description: `Quién teje las flores de ${negocio.nombre} y cómo se hace cada una: hilo de algodón, pétalos tejidos a crochet, tallo forrado y envoltura a mano.`,
+  description: `Quién teje los productos de ${negocio.nombre} y cómo se teje una flor a crochet: hilo de algodón, pétalos, tallo forrado y envoltura a mano.`,
   alternates: { canonical: "/sobre-mi" },
 };
 
@@ -80,10 +80,13 @@ const PASOS: {
 const VENTAJAS = [
   {
     icono: Siempre,
-    texto: "Duran para siempre: no se marchitan ni pierden el color.",
+    texto: "Hilo de algodón que no suelta pelusa ni pierde el color.",
   },
-  { icono: Leaf, texto: "No necesitan agua ni sol, y no dan alergia." },
-  { icono: HeartHandshake, texto: "Cada una es única, hecha a mano en Lima." },
+  { icono: Leaf, texto: "Flores que no se marchitan ni necesitan agua." },
+  {
+    icono: HeartHandshake,
+    texto: "Cada pieza es única, tejida a mano en Lima.",
+  },
 ];
 
 export default function SobreMi() {
@@ -93,15 +96,15 @@ export default function SobreMi() {
         <div className="flex flex-col gap-4">
           <h1 className="text-4xl sm:text-5xl">Sobre mí</h1>
           <p className="text-lg">
-            Hola. Soy quien teje cada flor de {negocio.nombre}. Aprendí crochet
-            en casa, con mi abuela, y empecé tejiendo flores para regalar en
-            cumpleaños. Como duraban años y todos querían una, decidí tejerlas
-            por encargo.
+            Hola. Soy quien teje cada pieza de {negocio.nombre}. Empecé tejiendo
+            flores para regalar en cumpleaños y, como duraban años y todos
+            querían una, decidí tejer por encargo. Ahora empiezo con flores, y
+            muy pronto vendrán amigurumis, accesorios y más.
           </p>
           <p className="text-lg text-muted-foreground">
             Cada pedido se teje desde cero con los colores que eliges. Por eso
-            no hay dos ramos iguales, y por eso te pido unos días: una flor bien
-            hecha no se apura.
+            no hay dos piezas iguales, y por eso te pido unos días: un tejido
+            bien hecho no se apura.
           </p>
           <ul className="mt-2 flex flex-col gap-3">
             {VENTAJAS.map(({ icono: Icono, texto }) => (
@@ -124,7 +127,7 @@ export default function SobreMi() {
 
       <section aria-labelledby="como-se-tejen" className="mt-16">
         <h2 id="como-se-tejen" className="text-3xl sm:text-4xl">
-          Cómo se tejen
+          Cómo se teje una flor
         </h2>
         <p className="mt-2 mb-8 max-w-[60ch] text-lg text-muted-foreground">
           Una rosa con tallo toma unas dos horas y media. Así es el proceso:
@@ -157,10 +160,10 @@ export default function SobreMi() {
 
       <section className="mt-14 flex flex-col items-center gap-4 rounded-3xl bg-rosa-claro/60 p-8 text-center">
         <Flower2 className="size-10 text-primary" aria-hidden="true" />
-        <h2 className="text-3xl">¿Te tejo una?</h2>
+        <h2 className="text-3xl">¿Te tejo algo?</h2>
         <p className="max-w-[48ch] text-lg">
           Elige en el catálogo o escríbeme si tienes una idea especial: un ramo
-          de novia, recuerdos para un evento o tu flor favorita.
+          de novia, un amigurumi, recuerdos para un evento o tu flor favorita.
         </p>
         <Button asChild size="lg">
           <Link href="/catalogo">Ver el catálogo</Link>

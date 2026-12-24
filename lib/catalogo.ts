@@ -1,11 +1,11 @@
 /**
- * Filtros del catálogo. Viven en la dirección (`/catalogo?categoria=ramos`)
+ * Filtros del catálogo. Viven en la dirección
+ * (`/catalogo?categoria=flores&tipo=ramos`)
  * para que se puedan compartir y el botón «atrás» funcione.
  */
 import {
-  categorias,
+  categoriaPorId,
   colores,
-  type CategoriaId,
   type ColorId,
   type Producto,
 } from "../data/productos.ts";
@@ -27,7 +27,9 @@ export const ordenes = [
 export type OrdenId = (typeof ordenes)[number]["id"];
 
 export type Filtros = {
-  categoria?: CategoriaId;
+  categoria?: string;
+  /** Solo vale junto con su categoría. */
+  tipo?: string;
   color?: ColorId;
   precio?: RangoId;
   orden: OrdenId;
@@ -37,13 +39,15 @@ type Parametros = { get: (nombre: string) => string | null };
 
 /** Lee los filtros de la dirección; ignora valores que no existen. */
 export function leerFiltros(parametros: Parametros): Filtros {
-  const categoria = parametros.get("categoria");
+  const categoria = categoriaPorId(parametros.get("categoria") ?? "");
+  const tipo = parametros.get("tipo");
   const color = parametros.get("color");
   const precio = parametros.get("precio");
   const orden = parametros.get("orden");
   return {
-    ...(categorias.some((c) => c.id === categoria) && {
-      categoria: categoria as CategoriaId,
+    ...(categoria && { categoria: categoria.id }),
+    ...(categoria?.tipos?.some((t) => t.id === tipo) && {
+      tipo: tipo as string,
     }),
     ...(color && color in colores && { color: color as ColorId }),
     ...(rangosPrecio.some((r) => r.id === precio) && {
@@ -61,8 +65,11 @@ export function urlCatalogo(
   cambio: Partial<Filtros> = {},
 ): string {
   const nuevos = { ...filtros, ...cambio };
+  // Al cambiar de categoría, el tipo de la anterior ya no aplica.
+  if ("categoria" in cambio && !("tipo" in cambio)) delete nuevos.tipo;
   const parametros = new URLSearchParams();
   if (nuevos.categoria) parametros.set("categoria", nuevos.categoria);
+  if (nuevos.categoria && nuevos.tipo) parametros.set("tipo", nuevos.tipo);
   if (nuevos.color) parametros.set("color", nuevos.color);
   if (nuevos.precio) parametros.set("precio", nuevos.precio);
   if (nuevos.orden !== "destacados") parametros.set("orden", nuevos.orden);
@@ -75,6 +82,7 @@ export function filtrar(productos: Producto[], filtros: Filtros): Producto[] {
   const lista = productos.filter(
     (p) =>
       (!filtros.categoria || p.categoria === filtros.categoria) &&
+      (!filtros.tipo || p.tipo === filtros.tipo) &&
       (!filtros.color || p.colores.includes(filtros.color)) &&
       // El límite inferior no se incluye: S/ 30 está solo en «Hasta S/ 30».
       (!rango ||

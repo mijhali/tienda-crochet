@@ -10,7 +10,7 @@ import { enlaceWhatsApp } from "@/lib/whatsapp";
 export const metadata: Metadata = {
   title: "Preguntas frecuentes",
   description:
-    "Tiempos de tejido, envíos en Lima y a provincias, personalización, pagos y cuidados de las flores tejidas a crochet.",
+    "Tiempos de tejido, envíos en Lima y a provincias, personalización, pagos y cuidados de los tejidos a crochet.",
   alternates: { canonical: "/preguntas-frecuentes" },
 };
 
@@ -20,7 +20,7 @@ export default function PaginaPreguntas() {
       <DatosEstructurados datos={datosPreguntas} />
       <h1 className="text-4xl sm:text-5xl">Preguntas frecuentes</h1>
       <p className="mt-2 mb-8 text-lg text-muted-foreground">
-        Sobre envíos, tiempos de tejido y cómo cuidar tus flores.
+        Sobre envíos, tiempos de tejido y cómo cuidar tus tejidos.
       </p>
       <div className="flex flex-col gap-10">
         {gruposPreguntas.map((grupo) => (

@@ -6,7 +6,7 @@ import { Catalogo, CatalogoFiltrado } from "@/components/catalogo/catalogo";
 export const metadata: Metadata = {
   title: "Catálogo",
   description:
-    "Ramos, flores sueltas, arreglos y regalos tejidos a crochet. Filtra por color y precio, y pide por WhatsApp.",
+    "Tejidos a crochet hechos a mano en Lima: flores, ramos y regalos, y muy pronto amigurumis y accesorios. Filtra por color y precio, y pide por WhatsApp.",
   alternates: { canonical: "/catalogo" },
 };
 

@@ -8,6 +8,7 @@ import { CANTIDAD_VISTAS } from "@/components/ilustracion/ilustracion-producto";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { negocio } from "@/data/negocio";
 import { colores, type ColorId, type Producto } from "@/data/productos";
 import { useCarrito } from "@/lib/carrito";
 import { idLinea, MAXIMO_POR_LINEA } from "@/lib/pedido";
@@ -104,6 +105,11 @@ export function Ficha({
           <p className="text-2xl font-bold tabular-nums">
             {formatearPrecio(producto.precio)}
           </p>
+          {negocio.avisoPrecios && (
+            <p className="text-sm text-muted-foreground italic">
+              {negocio.avisoPrecios}
+            </p>
+          )}
           <p className="text-lg text-muted-foreground">{producto.resumen}</p>
         </div>
 

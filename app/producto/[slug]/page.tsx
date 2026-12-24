@@ -7,7 +7,8 @@ import { Suspense } from "react";
 import { DatosEstructurados } from "@/components/datos-estructurados";
 import { Ficha, FichaConColor } from "@/components/producto/ficha";
 import { GrillaProductos } from "@/components/producto/tarjeta-producto";
-import { nombreCategoria, productoPorSlug, productos } from "@/data/productos";
+import { negocio } from "@/data/negocio";
+import { categoriaPorId, productoPorSlug, productos } from "@/data/productos";
 import { datosProducto } from "@/lib/datos-estructurados";
 import { formatearPrecio } from "@/lib/precio";
 
@@ -21,7 +22,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const producto = productoPorSlug(slug);
   if (!producto) return { title: "Producto no encontrado" };
-  const descripcion = `${producto.resumen} ${formatearPrecio(producto.precio)}. Se teje a crochet por encargo.`;
+  const descripcion = `${producto.resumen} Desde ${formatearPrecio(producto.precio)}. Se teje a crochet por encargo en ${negocio.ciudad}.`;
   const ruta = `/producto/${producto.slug}`;
   return {
     title: producto.nombre,
@@ -49,8 +50,15 @@ function Detalle({ slug }: { slug: string }) {
   const producto = productoPorSlug(slug);
   if (!producto) notFound();
 
+  const categoria = categoriaPorId(producto.categoria);
+  const tipo = categoria?.tipos?.find((t) => t.id === producto.tipo);
+  // Primero los del mismo tipo, luego el resto de la categoría.
   const relacionados = productos
     .filter((p) => p.categoria === producto.categoria && p.slug !== slug)
+    .sort(
+      (a, b) =>
+        Number(b.tipo === producto.tipo) - Number(a.tipo === producto.tipo),
+    )
     .slice(0, 4);
 
   return (
@@ -58,11 +66,11 @@ function Detalle({ slug }: { slug: string }) {
       <DatosEstructurados datos={datosProducto(producto)} />
       <nav aria-label="Ruta" className="mb-2 text-sm">
         <Link
-          href={`/catalogo?categoria=${producto.categoria}`}
+          href={`/catalogo?categoria=${producto.categoria}${tipo ? `&tipo=${tipo.id}` : ""}`}
           className="inline-flex min-h-11 items-center gap-1 text-muted-foreground hover:text-foreground"
         >
           <ChevronLeft className="size-4" aria-hidden="true" />
-          {nombreCategoria(producto.categoria)}
+          {[categoria?.nombre, tipo?.nombre].filter(Boolean).join(" · ")}
         </Link>
       </nav>
 
@@ -98,7 +106,7 @@ function Detalle({ slug }: { slug: string }) {
             />
             <span>
               <strong className="block">Material</strong>
-              Hilo de algodón peinado y tallo de alambre forrado.
+              {categoria?.material}
             </span>
           </li>
           <li className="flex gap-3">
@@ -108,7 +116,7 @@ function Detalle({ slug }: { slug: string }) {
             />
             <span>
               <strong className="block">Cuidados</strong>
-              No necesita agua. Quítale el polvo con aire frío de secadora.
+              {categoria?.cuidados}
             </span>
           </li>
         </ul>

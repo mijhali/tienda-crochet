@@ -3,34 +3,95 @@
  * cámbialos por los tuyos. Para mostrar fotos reales, pon los archivos en
  * `public/fotos/` y agrega sus rutas en `fotos` (la primera es la portada).
  * Mientras un producto no tenga fotos, se muestra una ilustración.
+ * Los productos actuales son de ejemplo: los precios son referenciales.
  */
 
-export type CategoriaId = "ramos" | "flores-sueltas" | "arreglos" | "regalos";
-
-export const categorias: {
-  id: CategoriaId;
+/**
+ * Categorías de la tienda. Para sumar una (por ejemplo, gorros), agrégala
+ * aquí: el catálogo, el menú y el inicio la toman solos. Una categoría sin
+ * productos se muestra como «Muy pronto».
+ */
+export type Categoria = {
+  id: string;
   nombre: string;
   descripcion: string;
-}[] = [
+  /** Se muestra primero y con sus tipos en el inicio. */
+  destacada?: boolean;
+  /** Subcategorías opcionales, para filtrar dentro de la categoría. */
+  tipos?: {
+    id: string;
+    nombre: string;
+    descripcion: string;
+    portada: string;
+  }[];
+  /** Lo que se muestra en la ficha si el producto no dice otra cosa. */
+  material: string;
+  cuidados: string;
+};
+
+export const categorias: Categoria[] = [
   {
-    id: "ramos",
-    nombre: "Ramos",
-    descripcion: "Para cumpleaños, aniversarios y graduaciones.",
+    id: "flores",
+    nombre: "Flores",
+    descripcion: "Ramos, flores sueltas y arreglos que no se marchitan.",
+    destacada: true,
+    tipos: [
+      {
+        id: "ramos",
+        nombre: "Ramos",
+        descripcion: "Para cumpleaños, aniversarios y graduaciones.",
+        portada: "ramo-6-rosas",
+      },
+      {
+        id: "flores-sueltas",
+        nombre: "Flores sueltas",
+        descripcion: "Una flor con su tallo, para regalar o armar tu ramo.",
+        portada: "girasol",
+      },
+      {
+        id: "arreglos",
+        nombre: "Arreglos",
+        descripcion: "En maceta o en caja, para decorar la casa o la oficina.",
+        portada: "maceta-suculenta",
+      },
+      {
+        id: "detalles",
+        nombre: "Detalles",
+        descripcion: "Regalos pequeños: llaveros, cajitas y recuerdos.",
+        portada: "llavero-flor",
+      },
+    ],
+    material: "Hilo de algodón peinado y tallo de alambre forrado.",
+    cuidados: "No necesita agua. Quítale el polvo con aire frío de secadora.",
   },
   {
-    id: "flores-sueltas",
-    nombre: "Flores sueltas",
-    descripcion: "Una flor con su tallo, para regalar o armar tu ramo.",
+    id: "amigurumis",
+    nombre: "Amigurumis",
+    descripcion: "Muñequitos y peluches tejidos, con relleno antialérgico.",
+    material: "Hilo de algodón y relleno de fibra antialérgica.",
+    cuidados: "Lávalo a mano con agua fría y déjalo secar a la sombra.",
   },
   {
-    id: "arreglos",
-    nombre: "Arreglos",
-    descripcion: "En maceta o en caja, para decorar la casa o la oficina.",
+    id: "accesorios",
+    nombre: "Accesorios",
+    descripcion: "Bolsos, vinchas, scrunchies y llaveros.",
+    material: "Hilo de algodón.",
+    cuidados: "Lávalo a mano con agua fría y sécalo en plano.",
   },
   {
-    id: "regalos",
-    nombre: "Regalos",
-    descripcion: "Detalles pequeños: llaveros, cajitas y combos.",
+    id: "ropa",
+    nombre: "Ropa",
+    descripcion: "Tops, chalinas y gorros tejidos a tu medida.",
+    material: "Hilo de algodón o acrílico, según la prenda.",
+    cuidados:
+      "Lávala a mano con agua fría y sécala en plano para que no se estire.",
+  },
+  {
+    id: "decoracion",
+    nombre: "Decoración",
+    descripcion: "Posavasos, canastas y cojines para la casa.",
+    material: "Hilo de algodón y trapillo.",
+    cuidados: "Sacúdelo y, si hace falta, lávalo a mano con agua fría.",
   },
 ];
 
@@ -69,7 +130,10 @@ export type Presentacion = "suelta" | "ramo" | "maceta" | "caja" | "llavero";
 export type Producto = {
   slug: string;
   nombre: string;
-  categoria: CategoriaId;
+  /** Id de una de las `categorias`. */
+  categoria: string;
+  /** Id de uno de los `tipos` de la categoría, si los tiene. */
+  tipo?: string;
   /** En soles. */
   precio: number;
   /** Una o dos oraciones: se usan en las tarjetas y en Google. */
@@ -85,7 +149,8 @@ export type Producto = {
   destacado?: boolean;
   /** Rutas dentro de `public/`, por ejemplo "/fotos/ramo-6-rosas-1.jpg". */
   fotos?: string[];
-  ilustracion: {
+  /** Dibujo que se muestra mientras no haya fotos (solo flores). */
+  ilustracion?: {
     presentacion: Presentacion;
     /** La primera flor toma el color elegido; las demás, su color natural. */
     flores: TipoFlor[];
@@ -96,7 +161,8 @@ export const productos: Producto[] = [
   {
     slug: "ramo-6-rosas",
     nombre: "Ramo de 6 rosas",
-    categoria: "ramos",
+    categoria: "flores",
+    tipo: "ramos",
     precio: 95,
     resumen: "Seis rosas tejidas con follaje y papel kraft. El clásico.",
     descripcion:
@@ -114,7 +180,8 @@ export const productos: Producto[] = [
   {
     slug: "ramo-girasoles",
     nombre: "Ramo de girasoles",
-    categoria: "ramos",
+    categoria: "flores",
+    tipo: "ramos",
     precio: 85,
     resumen: "Tres girasoles grandes con lavanda. Alegra cualquier mesa.",
     descripcion:
@@ -132,7 +199,8 @@ export const productos: Producto[] = [
   {
     slug: "ramo-primavera",
     nombre: "Ramo primavera",
-    categoria: "ramos",
+    categoria: "flores",
+    tipo: "ramos",
     precio: 120,
     resumen: "Rosas, tulipanes y margaritas en un ramo mixto y colorido.",
     descripcion:
@@ -150,7 +218,8 @@ export const productos: Producto[] = [
   {
     slug: "ramo-12-rosas",
     nombre: "Ramo de 12 rosas",
-    categoria: "ramos",
+    categoria: "flores",
+    tipo: "ramos",
     precio: 175,
     resumen: "Doce rosas para una ocasión grande. Se pide con anticipación.",
     descripcion:
@@ -167,7 +236,8 @@ export const productos: Producto[] = [
   {
     slug: "rosa",
     nombre: "Rosa",
-    categoria: "flores-sueltas",
+    categoria: "flores",
+    tipo: "flores-sueltas",
     precio: 18,
     resumen: "Una rosa con tallo y hojas. Para regalar sola o sumar a un ramo.",
     descripcion:
@@ -182,7 +252,8 @@ export const productos: Producto[] = [
   {
     slug: "girasol",
     nombre: "Girasol",
-    categoria: "flores-sueltas",
+    categoria: "flores",
+    tipo: "flores-sueltas",
     precio: 22,
     resumen: "Un girasol grande con centro en punto puff.",
     descripcion:
@@ -196,7 +267,8 @@ export const productos: Producto[] = [
   {
     slug: "tulipan",
     nombre: "Tulipán",
-    categoria: "flores-sueltas",
+    categoria: "flores",
+    tipo: "flores-sueltas",
     precio: 16,
     resumen: "Tulipán de tres pétalos, sencillo y elegante.",
     descripcion:
@@ -210,7 +282,8 @@ export const productos: Producto[] = [
   {
     slug: "margarita",
     nombre: "Margarita",
-    categoria: "flores-sueltas",
+    categoria: "flores",
+    tipo: "flores-sueltas",
     precio: 12,
     resumen: "Margarita blanca con centro amarillo. La más sencilla.",
     descripcion:
@@ -224,7 +297,8 @@ export const productos: Producto[] = [
   {
     slug: "maceta-suculenta",
     nombre: "Suculenta en maceta",
-    categoria: "arreglos",
+    categoria: "flores",
+    tipo: "arreglos",
     precio: 35,
     resumen: "Una suculenta que no hay que regar, en maceta de barro.",
     descripcion:
@@ -239,7 +313,8 @@ export const productos: Producto[] = [
   {
     slug: "maceta-tulipanes",
     nombre: "Tulipanes en maceta",
-    categoria: "arreglos",
+    categoria: "flores",
+    tipo: "arreglos",
     precio: 65,
     resumen: "Tres tulipanes en maceta de barro pintada a mano.",
     descripcion:
@@ -256,7 +331,8 @@ export const productos: Producto[] = [
   {
     slug: "caja-rosas",
     nombre: "Caja de rosas",
-    categoria: "arreglos",
+    categoria: "flores",
+    tipo: "arreglos",
     precio: 110,
     resumen: "Rosas en caja redonda con tapa. Un regalo que se guarda.",
     descripcion:
@@ -274,7 +350,8 @@ export const productos: Producto[] = [
   {
     slug: "llavero-flor",
     nombre: "Llavero de flor",
-    categoria: "regalos",
+    categoria: "flores",
+    tipo: "detalles",
     precio: 10,
     resumen: "Una florcita tejida en argolla metálica. Ideal para recuerdos.",
     descripcion:
@@ -288,7 +365,8 @@ export const productos: Producto[] = [
   {
     slug: "cajita-detalle",
     nombre: "Cajita detalle",
-    categoria: "regalos",
+    categoria: "flores",
+    tipo: "detalles",
     precio: 45,
     resumen: "Dos flores pequeñas y una tarjeta en cajita kraft.",
     descripcion:
@@ -305,6 +383,27 @@ export function productoPorSlug(slug: string) {
   return productos.find((producto) => producto.slug === slug);
 }
 
-export function nombreCategoria(id: CategoriaId) {
-  return categorias.find((categoria) => categoria.id === id)?.nombre ?? id;
+export function categoriaPorId(id: string) {
+  return categorias.find((categoria) => categoria.id === id);
 }
+
+export function nombreCategoria(id: string) {
+  return categoriaPorId(id)?.nombre ?? id;
+}
+
+/** Tipos de una categoría que tienen al menos un producto. */
+export function tiposConProductos(categoria: Categoria) {
+  return (categoria.tipos ?? []).filter((tipo) =>
+    productos.some((p) => p.categoria === categoria.id && p.tipo === tipo.id),
+  );
+}
+
+/** Categorías con productos, la destacada primero. */
+export const categoriasActivas = categorias
+  .filter((categoria) => productos.some((p) => p.categoria === categoria.id))
+  .sort((a, b) => Number(Boolean(b.destacada)) - Number(Boolean(a.destacada)));
+
+/** Categorías que todavía no tienen productos. */
+export const categoriasProximas = categorias.filter(
+  (categoria) => !categoriasActivas.includes(categoria),
+);
