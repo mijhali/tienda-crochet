@@ -5,8 +5,7 @@
 import type { FormaEntrega } from "../lib/pedido.ts";
 
 export const negocio = {
-  /** «Alev» es «llama» y «gül» es «rosa» en turco: «rosa de fuego». */
-  nombre: "Alev Gül",
+  nombre: "Miinos Crochet",
   rubro: "Tejidos a crochet",
   frase: "Tejidos a crochet hechos a mano, punto por punto.",
   descripcion:

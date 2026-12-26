@@ -1,8 +1,10 @@
-# Alev Gül · tejidos a crochet
+# Miinos Crochet
 
 Tienda web de productos tejidos a crochet. Empieza con flores (ramos, flores sueltas, arreglos y detalles) y está pensada para sumar amigurumis, accesorios, ropa o decoración sin tocar el código. Quien compra elige el color, escribe el mensaje de la tarjeta y envía el pedido completo por WhatsApp.
 
-> «Alev Gül» («rosa de fuego» en turco) es un nombre provisional. Los productos y los precios son de ejemplo: la tienda los muestra como «precios referenciales» hasta que pongas los definitivos en `data/`.
+**Tienda en vivo:** https://miinos-crochet.vercel.app
+
+> Los productos y los precios son de ejemplo: la tienda los muestra como «precios referenciales» hasta que pongas los definitivos en `data/`.
 
 ![Inicio en escritorio, con un ramo tejido y el botón para ver el catálogo](docs/capturas/escritorio-inicio.jpg)
 

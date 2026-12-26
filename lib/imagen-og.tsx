@@ -75,7 +75,7 @@ export function imagenOg({
             fontWeight: 700,
           }}
         >
-          {negocio.nombre} · tejidos a crochet
+          {negocio.nombre} · tejido a mano en {negocio.ciudad}
         </div>
         <div
           style={{

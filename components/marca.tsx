@@ -45,7 +45,7 @@ export function Marca({ className }: { className?: string }) {
           {negocio.nombre}
         </span>
         <span className="text-[0.7rem] font-semibold tracking-wide text-muted-foreground uppercase">
-          tejidos a crochet
+          tejido a mano
         </span>
       </span>
     </Link>

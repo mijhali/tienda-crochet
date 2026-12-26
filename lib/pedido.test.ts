@@ -59,7 +59,7 @@ test("los días hábiles se saltan el fin de semana", () => {
 });
 
 test("el mensaje de WhatsApp lleva productos, tarjeta, total y datos", () => {
-  const mensaje = mensajePedido("Gül", [ramo, margaritas], {
+  const mensaje = mensajePedido("Miinos Crochet", [ramo, margaritas], {
     nombre: " Ana ",
     entrega: "delivery",
     lugar: "Miraflores",
@@ -69,7 +69,7 @@ test("el mensaje de WhatsApp lleva productos, tarjeta, total y datos", () => {
   assert.equal(
     mensaje,
     [
-      "Hola, Gül. Quiero hacer este pedido:",
+      "Hola, Miinos Crochet. Quiero hacer este pedido:",
       "",
       "1. 1 × Ramo de 6 rosas (rojo): S/\u00a095",
       "   Tarjeta: «Feliz aniversario»",

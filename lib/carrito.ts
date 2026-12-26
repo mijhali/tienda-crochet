@@ -71,7 +71,7 @@ export const useCarrito = create<EstadoCarrito>()(
       setAbierto: (abierto) => set({ abierto }),
     }),
     {
-      name: "gul:carrito",
+      name: "miinos:carrito",
       version: 1,
       storage: createJSONStorage(() => localStorage),
       // El panel lateral siempre empieza cerrado.
