@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { negocio } from "@/data/negocio";
 import { colores, type ColorId, type Producto } from "@/data/productos";
+import { canalPrincipal } from "@/lib/canales";
 import { useCarrito } from "@/lib/carrito";
 import { idLinea, MAXIMO_POR_LINEA } from "@/lib/pedido";
 import { formatearPrecio } from "@/lib/precio";
@@ -184,8 +185,8 @@ export function Ficha({
             className="bg-card"
           />
           <p id={`${id}-nota-ayuda`} className="text-sm text-muted-foreground">
-            Si el cambio tiene costo extra, te lo decimos por WhatsApp antes de
-            tejer.
+            Si el cambio tiene costo extra, te lo decimos por{" "}
+            {canalPrincipal.nombre} antes de tejer.
           </p>
         </div>
 

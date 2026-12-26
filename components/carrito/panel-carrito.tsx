@@ -12,6 +12,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
+import { canalPrincipal } from "@/lib/canales";
 import { useCarrito, useCarritoListo } from "@/lib/carrito";
 import { diasDeTejido, totales } from "@/lib/pedido";
 import { formatearPrecio } from "@/lib/precio";
@@ -75,7 +76,7 @@ export function PanelCarrito() {
                 <Clock className="size-4 shrink-0" aria-hidden="true" />
                 Se teje en unos {dias}{" "}
                 {dias === 1 ? "día hábil" : "días hábiles"}. El envío se
-                coordina por WhatsApp.
+                coordina por {canalPrincipal.nombre}.
               </p>
               <Button asChild size="lg" className="mt-2" onClick={cerrar}>
                 <Link href="/carrito">Completar el pedido</Link>

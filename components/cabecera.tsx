@@ -1,8 +1,10 @@
 import Link from "next/link";
 
 import { BotonCarrito } from "@/components/carrito/boton-carrito";
+import { IconoCanal } from "@/components/iconos-canales";
 import { Marca } from "@/components/marca";
 import { MenuMovil } from "@/components/menu-movil";
+import { canales } from "@/lib/canales";
 
 export const ENLACES = [
   { href: "/catalogo", nombre: "Catálogo" },
@@ -29,7 +31,21 @@ export function Cabecera() {
             </Link>
           ))}
         </nav>
-        <BotonCarrito />
+        <div className="flex items-center gap-1">
+          {canales.map((canal) => (
+            <a
+              key={canal.id}
+              href={canal.perfil}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden size-11 items-center justify-center rounded-lg hover:bg-muted sm:flex"
+            >
+              <IconoCanal canal={canal.id} className="size-6" />
+              <span className="sr-only">{canal.nombre} de la tienda</span>
+            </a>
+          ))}
+          <BotonCarrito />
+        </div>
       </div>
     </header>
   );

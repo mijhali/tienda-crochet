@@ -5,7 +5,7 @@ import { Pregunta } from "@/components/pregunta";
 import { Button } from "@/components/ui/button";
 import { gruposPreguntas } from "@/data/preguntas";
 import { datosPreguntas } from "@/lib/datos-estructurados";
-import { enlaceWhatsApp } from "@/lib/whatsapp";
+import { canalPrincipal } from "@/lib/canales";
 
 export const metadata: Metadata = {
   title: "Preguntas frecuentes",
@@ -37,8 +37,12 @@ export default function PaginaPreguntas() {
       <div className="mt-12 flex flex-col items-center gap-3 rounded-3xl bg-salvia-claro p-8 text-center">
         <h2 className="text-2xl">¿Tienes otra pregunta?</h2>
         <Button asChild size="lg">
-          <a href={enlaceWhatsApp()} target="_blank" rel="noopener noreferrer">
-            Escríbenos por WhatsApp
+          <a
+            href={canalPrincipal.chat()}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Escríbenos por {canalPrincipal.nombre}
           </a>
         </Button>
       </div>

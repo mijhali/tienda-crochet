@@ -1,14 +1,16 @@
 "use client";
 
-import { CalendarClock, ShoppingBag } from "lucide-react";
+import { CalendarClock, CircleCheck, Copy, ShoppingBag } from "lucide-react";
 import Link from "next/link";
 import { useId, useState } from "react";
 
+import { IconoCanal } from "@/components/iconos-canales";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { negocio } from "@/data/negocio";
+import { canales, canalPrincipal, type Canal } from "@/lib/canales";
 import { useCarrito, useCarritoListo } from "@/lib/carrito";
 import {
   diasDeTejido,
@@ -20,7 +22,6 @@ import {
   type FormaEntrega,
 } from "@/lib/pedido";
 import { formatearPrecio } from "@/lib/precio";
-import { enlaceWhatsApp } from "@/lib/whatsapp";
 
 import { LineaDelCarrito } from "./linea-carrito";
 
@@ -37,7 +38,37 @@ const LUGAR: Record<FormaEntrega, { etiqueta: string; ejemplo: string }> = {
   provincia: { etiqueta: "Ciudad", ejemplo: "Por ejemplo: Arequipa" },
 };
 
-/** Pedido completo con datos de entrega; se envía por WhatsApp. */
+/** Copia con un área de texto oculta, para navegadores sin portapapeles. */
+function copiarConSeleccion(texto: string) {
+  const area = document.createElement("textarea");
+  area.value = texto;
+  area.setAttribute("readonly", "");
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.append(area);
+  area.select();
+  try {
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    area.remove();
+  }
+}
+
+async function copiarTexto(texto: string) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    return true;
+  } catch {
+    return copiarConSeleccion(texto);
+  }
+}
+
+/** Lo que pasó al enviar por un canal que no recibe el texto escrito. */
+type Envio = { canal: Canal; mensaje: string; copiado: boolean };
+
+/** Pedido completo con datos de entrega; se envía por el canal de mensajes. */
 export function FormularioPedido() {
   const id = useId();
   const listo = useCarritoListo();
@@ -45,6 +76,7 @@ export function FormularioPedido() {
   const datos = useCarrito((estado) => estado.datos);
   const cambiarDatos = useCarrito((estado) => estado.cambiarDatos);
   const [faltaNombre, setFaltaNombre] = useState(false);
+  const [envio, setEnvio] = useState<Envio | null>(null);
 
   if (!listo) {
     return <p className="py-10 text-muted-foreground">Cargando tu pedido…</p>;
@@ -76,8 +108,7 @@ export function FormularioPedido() {
     : negocio.entregas[0];
   const lugar = LUGAR[entrega];
 
-  function alEnviar(evento: React.FormEvent) {
-    evento.preventDefault();
+  function enviar(canal: Canal) {
     if (!datos.nombre.trim()) {
       setFaltaNombre(true);
       document.getElementById(`${id}-nombre`)?.focus();
@@ -87,7 +118,27 @@ export function FormularioPedido() {
       ...datos,
       entrega,
     });
-    window.open(enlaceWhatsApp(mensaje), "_blank", "noopener,noreferrer");
+    if (!canal.copiarMensaje) {
+      setEnvio(null);
+      window.open(canal.chat(mensaje), "_blank", "noopener,noreferrer");
+      return;
+    }
+    // Se copia antes de abrir la pestaña: después la página pierde el foco
+    // y el navegador ya no deja escribir en el portapapeles.
+    const copia = copiarTexto(mensaje);
+    window.open(canal.chat(), "_blank", "noopener,noreferrer");
+    void copia.then((copiado) => setEnvio({ canal, mensaje, copiado }));
+  }
+
+  function alEnviar(evento: React.FormEvent) {
+    evento.preventDefault();
+    enviar(canalPrincipal);
+  }
+
+  async function copiarDeNuevo() {
+    if (!envio) return;
+    const copiado = await copiarTexto(envio.mensaje);
+    setEnvio({ ...envio, copiado });
   }
 
   return (
@@ -113,7 +164,7 @@ export function FormularioPedido() {
         <p className="mt-1 text-sm text-muted-foreground">
           {entrega === "recojo"
             ? "El recojo no tiene costo."
-            : "El envío se suma aparte: te lo confirmamos por WhatsApp según el lugar."}
+            : `El envío se suma aparte: te lo confirmamos por ${canalPrincipal.nombre} según el lugar.`}
         </p>
         {negocio.avisoPrecios && (
           <p className="mt-1 text-sm text-muted-foreground italic">
@@ -201,7 +252,7 @@ export function FormularioPedido() {
               className="h-11"
             />
             <p className="text-sm text-muted-foreground">
-              La dirección exacta la coordinamos por WhatsApp.
+              La dirección exacta la coordinamos por {canalPrincipal.nombre}.
             </p>
           </div>
         )}
@@ -235,7 +286,8 @@ export function FormularioPedido() {
               {apurado ? (
                 <>
                   <strong>Es una fecha cercana.</strong> Envía el pedido igual:
-                  te decimos por WhatsApp si llegamos a tejerlo a tiempo.
+                  te decimos por {canalPrincipal.nombre} si llegamos a tejerlo a
+                  tiempo.
                 </>
               ) : (
                 <>
@@ -266,27 +318,98 @@ export function FormularioPedido() {
           />
         </div>
 
-        <Button
-          type="submit"
-          size="lg"
-          className="w-full bg-[#1f7a4d] hover:bg-[#1a6942]"
-        >
-          <IconoWhatsApp />
-          Enviar pedido por WhatsApp
-        </Button>
-        <p className="text-center text-sm text-muted-foreground">
-          Se abre WhatsApp con tu pedido escrito. Aún no pagas nada: primero te
-          confirmamos el plazo y el envío.
-        </p>
+        <div className="flex flex-col gap-2">
+          {canales.map((canal, i) => (
+            <Button
+              key={canal.id}
+              type={i === 0 ? "submit" : "button"}
+              variant={i === 0 ? "default" : "outline"}
+              size="lg"
+              className="w-full"
+              onClick={i === 0 ? undefined : () => enviar(canal)}
+            >
+              <IconoCanal canal={canal.id} />
+              Pedir por {canal.nombre}
+            </Button>
+          ))}
+        </div>
+        {/* Siempre presente para que el lector de pantalla anuncie el aviso. */}
+        <div role="status">
+          {envio ? (
+            <AvisoEnvio envio={envio} alCopiar={copiarDeNuevo} />
+          ) : (
+            <p className="text-center text-sm text-muted-foreground">
+              {canalPrincipal.copiarMensaje
+                ? `Copiamos tu pedido y se abre ${canalPrincipal.nombre}: solo pégalo en el chat y envíalo.`
+                : `Se abre ${canalPrincipal.nombre} con tu pedido escrito.`}{" "}
+              Aún no pagas nada: primero te confirmamos el plazo y el envío.
+            </p>
+          )}
+        </div>
       </form>
     </div>
   );
 }
 
-function IconoWhatsApp() {
+function AvisoEnvio({
+  envio,
+  alCopiar,
+}: {
+  envio: Envio;
+  alCopiar: () => void;
+}) {
+  const { canal, mensaje, copiado } = envio;
+  const abrirChat = (
+    <a
+      href={canal.chat()}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="font-bold text-primary underline underline-offset-2"
+    >
+      Abrir el chat de {canal.nombre}
+    </a>
+  );
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-current">
-      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z" />
-    </svg>
+    <div className="flex flex-col gap-3 rounded-xl bg-salvia-claro p-4 text-sm">
+      {copiado ? (
+        <>
+          <p className="flex gap-2 text-base">
+            <CircleCheck
+              className="mt-0.5 size-5 shrink-0 text-[#2f6b47]"
+              aria-hidden="true"
+            />
+            <span>
+              <strong>Pedido copiado.</strong> Pégalo en el chat de{" "}
+              {canal.nombre} y envíalo.
+            </span>
+          </p>
+          <p>
+            ¿No se abrió {canal.nombre}? {abrirChat}
+          </p>
+        </>
+      ) : (
+        <>
+          <p className="text-base">
+            <strong>No pudimos copiar el pedido.</strong> Cópialo de aquí y
+            pégalo en el chat de {canal.nombre}:
+          </p>
+          <Textarea
+            value={mensaje}
+            readOnly
+            rows={8}
+            aria-label="Texto de tu pedido"
+            onFocus={(e) => e.currentTarget.select()}
+            className="bg-card"
+          />
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Button type="button" variant="outline" onClick={alCopiar}>
+              <Copy aria-hidden="true" />
+              Copiar el pedido
+            </Button>
+            {abrirChat}
+          </div>
+        </>
+      )}
+    </div>
   );
 }

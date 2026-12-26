@@ -6,6 +6,7 @@ import {
   productos,
   type Producto,
 } from "@/data/productos";
+import { canales } from "@/lib/canales";
 import { URL_SITIO } from "@/lib/sitio";
 
 const absoluta = (ruta: string) => new URL(ruta, URL_SITIO).href;
@@ -21,7 +22,12 @@ export const tienda = {
   description: negocio.descripcion,
   url: absoluta("/"),
   image: absoluta("/opengraph-image"),
-  ...(negocio.whatsapp ? { telephone: `+${negocio.whatsapp}` } : {}),
+  sameAs: canales
+    .filter((canal) => canal.id !== "whatsapp")
+    .map((canal) => canal.perfil),
+  ...(negocio.canales.whatsapp
+    ? { telephone: `+${negocio.canales.whatsapp.replace(/\D/g, "")}` }
+    : {}),
   priceRange: `S/ ${Math.min(...precios)} - S/ ${Math.max(...precios)}`,
   currenciesAccepted: "PEN",
   areaServed: { "@type": "City", name: negocio.ciudad },

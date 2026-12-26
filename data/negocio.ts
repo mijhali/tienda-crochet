@@ -9,14 +9,21 @@ export const negocio = {
   rubro: "Tejidos a crochet",
   frase: "Tejidos a crochet hechos a mano, punto por punto.",
   descripcion:
-    "Flores, ramos y regalos tejidos a crochet a mano en Lima, y muy pronto amigurumis y accesorios. Elige tus colores y pide por WhatsApp.",
+    "Flores, ramos y regalos tejidos a crochet a mano en Lima, y muy pronto amigurumis y accesorios. Elige tus colores y haz tu pedido por mensaje.",
 
   /**
-   * Número con código de país y sin signos, por ejemplo "51" + 9 dígitos.
-   * Mientras quede vacío, WhatsApp se abre con el pedido ya escrito y pide
-   * elegir el contacto: así se puede probar sin escribirle a nadie.
+   * Canales para recibir pedidos y consultas. Vacío ("") = apagado.
+   * El primero encendido es el principal; si hay más de uno, el pedido
+   * ofrece un botón por canal. Para cambiar el orden, mueve las líneas.
    */
-  whatsapp: "",
+  canales: {
+    /** Usuario de Instagram, sin @. */
+    instagram: "miinos.crochet",
+    /** Número con código de país y sin signos, por ejemplo "51" + 9 dígitos. */
+    whatsapp: "",
+    /** Usuario de la página de Facebook (el de facebook.com/usuario). */
+    facebook: "",
+  },
 
   ciudad: "Lima",
 
@@ -31,14 +38,5 @@ export const negocio = {
    * Déjalo vacío ("") cuando los precios sean los definitivos.
    */
   avisoPrecios:
-    "Precios referenciales: te confirmamos el precio final por WhatsApp antes de tejer.",
-
-  /**
-   * Mientras no haya perfiles, los enlaces van a la portada de cada red.
-   * Cuando existan, pon aquí la dirección de cada perfil.
-   */
-  redes: {
-    instagram: "https://www.instagram.com/",
-    tiktok: "https://www.tiktok.com/",
-  },
+    "Precios referenciales: te confirmamos el precio final por mensaje antes de tejer.",
 };

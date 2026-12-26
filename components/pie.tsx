@@ -1,10 +1,11 @@
 import Link from "next/link";
 
 import { ENLACES } from "@/components/cabecera";
+import { IconoCanal } from "@/components/iconos-canales";
 import { Marca } from "@/components/marca";
 import { negocio } from "@/data/negocio";
 import { categoriasActivas } from "@/data/productos";
-import { enlaceWhatsApp } from "@/lib/whatsapp";
+import { canales } from "@/lib/canales";
 
 export function Pie() {
   return (
@@ -47,30 +48,18 @@ export function Pie() {
         </nav>
         <div className="flex flex-col gap-1">
           <h2 className="mb-1 text-lg">Contacto</h2>
-          <a
-            href={enlaceWhatsApp()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="py-1 text-crema/85 hover:text-crema hover:underline"
-          >
-            WhatsApp
-          </a>
-          <a
-            href={negocio.redes.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="py-1 text-crema/85 hover:text-crema hover:underline"
-          >
-            Instagram
-          </a>
-          <a
-            href={negocio.redes.tiktok}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="py-1 text-crema/85 hover:text-crema hover:underline"
-          >
-            TikTok
-          </a>
+          {canales.map((canal) => (
+            <a
+              key={canal.id}
+              href={canal.perfil}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 py-1 text-crema/85 hover:text-crema hover:underline"
+            >
+              <IconoCanal canal={canal.id} />
+              {canal.nombre}
+            </a>
+          ))}
           <p className="pt-2 text-sm text-crema/70">
             Delivery a todo {negocio.ciudad}.
           </p>

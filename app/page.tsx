@@ -16,6 +16,7 @@ import {
   tiposConProductos,
   type Producto,
 } from "@/data/productos";
+import { canalPrincipal } from "@/lib/canales";
 import { tienda } from "@/lib/datos-estructurados";
 
 const PASOS = [
@@ -25,9 +26,10 @@ const PASOS = [
       "Escoge tu tejido, el color y, si quieres, el mensaje de la tarjeta.",
   },
   {
-    titulo: "Envía tu pedido por WhatsApp",
-    texto:
-      "El mensaje sale listo con todo tu pedido. Te confirmamos el precio, el plazo y el envío.",
+    titulo: `Envía tu pedido por ${canalPrincipal.nombre}`,
+    texto: canalPrincipal.copiarMensaje
+      ? "Copiamos tu pedido completo: solo lo pegas en el chat. Te confirmamos el precio, el plazo y el envío."
+      : "El mensaje sale listo con todo tu pedido. Te confirmamos el precio, el plazo y el envío.",
   },
   {
     titulo: "Lo tejemos y te lo llevamos",
@@ -216,8 +218,8 @@ export default function Inicio() {
               ))}
             </ul>
             <p className="text-sm text-muted-foreground lg:ml-auto lg:max-w-[32ch]">
-              ¿Quieres algo de esto ya? Escríbenos por WhatsApp y lo tejemos por
-              encargo.
+              ¿Quieres algo de esto ya? Escríbenos por {canalPrincipal.nombre} y
+              lo tejemos por encargo.
             </p>
           </div>
         </section>

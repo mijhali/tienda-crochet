@@ -2,6 +2,10 @@
  * Preguntas frecuentes. Los costos y plazos son de ejemplo:
  * ajústalos a cómo trabajas antes de publicar la web.
  */
+import { canalPrincipal } from "../lib/canales.ts";
+
+const canal = canalPrincipal.nombre;
+
 export const gruposPreguntas: {
   titulo: string;
   preguntas: { pregunta: string; respuesta: string }[];
@@ -16,13 +20,11 @@ export const gruposPreguntas: {
       },
       {
         pregunta: "Lo necesito para una fecha. ¿Llegan?",
-        respuesta:
-          "Escribe la fecha en el carrito antes de enviar el pedido. Si no llegamos a tejerlo a tiempo, te lo decimos por WhatsApp antes de que pagues.",
+        respuesta: `Escribe la fecha en el carrito antes de enviar el pedido. Si no llegamos a tejerlo a tiempo, te lo decimos por ${canal} antes de que pagues.`,
       },
       {
         pregunta: "¿Tienen productos listos para entrega inmediata?",
-        respuesta:
-          "A veces hay piezas ya tejidas, sobre todo flores sueltas. Pregunta por WhatsApp: si hay en tu color, sale el mismo día.",
+        respuesta: `A veces hay piezas ya tejidas, sobre todo flores sueltas. Pregunta por ${canal}: si hay en tu color, sale el mismo día.`,
       },
     ],
   },
@@ -31,8 +33,7 @@ export const gruposPreguntas: {
     preguntas: [
       {
         pregunta: "¿Hacen delivery?",
-        respuesta:
-          "Sí, a todo Lima Metropolitana con motorizado. El costo depende del distrito y te lo confirmamos por WhatsApp antes de que pagues.",
+        respuesta: `Sí, a todo Lima Metropolitana con motorizado. El costo depende del distrito y te lo confirmamos por ${canal} antes de que pagues.`,
       },
       {
         pregunta: "¿Envían a provincias?",
@@ -56,8 +57,7 @@ export const gruposPreguntas: {
       },
       {
         pregunta: "¿Tejen cosas que no están en el catálogo?",
-        respuesta:
-          "Sí: amigurumis, accesorios, recuerdos para eventos o ramos de novia. Escríbenos por WhatsApp con tu idea, la cantidad y la fecha.",
+        respuesta: `Sí: amigurumis, accesorios, recuerdos para eventos o ramos de novia. Escríbenos por ${canal} con tu idea, la cantidad y la fecha.`,
       },
     ],
   },

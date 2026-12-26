@@ -4,6 +4,7 @@ import { Menu } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
+import { IconoCanal } from "@/components/iconos-canales";
 import { Marca } from "@/components/marca";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,6 +15,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { canales } from "@/lib/canales";
 
 /** En el celular, las secciones van en un panel que sale por la izquierda. */
 export function MenuMovil({
@@ -52,6 +54,22 @@ export function MenuMovil({
             ),
           )}
         </nav>
+        <div className="mt-auto flex flex-col border-t px-2 py-3">
+          {canales.map((canal) => (
+            <a
+              key={canal.id}
+              href={canal.perfil}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-12 items-center gap-3 rounded-lg px-3 font-bold hover:bg-muted"
+            >
+              <IconoCanal canal={canal.id} className="size-6" />
+              {canal.id === "whatsapp"
+                ? "Escríbenos por WhatsApp"
+                : `Síguenos en ${canal.nombre}`}
+            </a>
+          ))}
+        </div>
       </SheetContent>
     </Sheet>
   );

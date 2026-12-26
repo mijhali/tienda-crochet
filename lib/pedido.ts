@@ -89,7 +89,7 @@ export function formatearFecha(fecha: string): string {
   }).format(new Date(`${fecha}T12:00:00Z`));
 }
 
-/** El texto que se envía por WhatsApp con todo el pedido. */
+/** El texto del pedido que se envía por el canal de mensajes. */
 export function mensajePedido(
   tienda: string,
   lineas: LineaCarrito[],

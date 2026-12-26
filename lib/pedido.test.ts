@@ -58,7 +58,7 @@ test("los días hábiles se saltan el fin de semana", () => {
   assert.equal(sumarDiasHabiles("2026-12-24", 0), "2026-12-24");
 });
 
-test("el mensaje de WhatsApp lleva productos, tarjeta, total y datos", () => {
+test("el mensaje del pedido lleva productos, tarjeta, total y datos", () => {
   const mensaje = mensajePedido("Miinos Crochet", [ramo, margaritas], {
     nombre: " Ana ",
     entrega: "delivery",

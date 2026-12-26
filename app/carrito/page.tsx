@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 
 import { FormularioPedido } from "@/components/carrito/formulario-pedido";
+import { canalPrincipal } from "@/lib/canales";
 
 export const metadata: Metadata = {
   title: "Mi pedido",
-  description: "Revisa tus tejidos y envía el pedido por WhatsApp.",
+  description: `Revisa tus tejidos y envía el pedido por ${canalPrincipal.nombre}.`,
   alternates: { canonical: "/carrito" },
   robots: { index: false },
 };

@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { Catalogo, CatalogoFiltrado } from "@/components/catalogo/catalogo";
+import { canalPrincipal } from "@/lib/canales";
 
 export const metadata: Metadata = {
   title: "Catálogo",
-  description:
-    "Tejidos a crochet hechos a mano en Lima: flores, ramos y regalos, y muy pronto amigurumis y accesorios. Filtra por color y precio, y pide por WhatsApp.",
+  description: `Tejidos a crochet hechos a mano en Lima: flores, ramos y regalos, y muy pronto amigurumis y accesorios. Filtra por color y precio, y pide por ${canalPrincipal.nombre}.`,
   alternates: { canonical: "/catalogo" },
 };
 

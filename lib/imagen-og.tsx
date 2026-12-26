@@ -37,7 +37,7 @@ function aplanar(nodo: ReactNode): ReactNode[] {
   ];
 }
 
-/** Imagen para compartir en WhatsApp y redes: texto a la izquierda, producto a la derecha. */
+/** Imagen para compartir en redes y chats: texto a la izquierda, producto a la derecha. */
 export function imagenOg({
   titulo,
   detalle,
