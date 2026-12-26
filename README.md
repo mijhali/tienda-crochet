@@ -14,7 +14,7 @@ Tienda web de productos tejidos a crochet. Empieza con flores (ramos, flores sue
 
 <p>
   <img src="docs/capturas/celular-inicio.jpg" alt="Inicio en celular" width="280">
-  <img src="docs/capturas/celular-pedido.jpg" alt="Pedido en celular, con una caja de rosas y los datos de entrega" width="280">
+  <img src="docs/capturas/celular-pedido.jpg" alt="Pedido en celular, con un ramo de rosas y los datos de entrega" width="280">
 </p>
 
 ## Funcionalidades
